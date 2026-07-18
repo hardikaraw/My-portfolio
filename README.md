@@ -125,3 +125,6 @@ No build tools, no `npm install`, no config — it's static HTML/CSS/JS, so GitH
 ---
 
 Designed & developed by **Hardik Araw**.
+## About This Project
+
+This portfolio website was created with the help of AI tools for design ideas, guidance, and code improvement. I customized, implemented, and finalized the project myself.
