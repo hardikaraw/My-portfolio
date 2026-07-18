@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 460" width="640" height="460">
+  <defs>
+    <linearGradient id="screenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1224"/>
+      <stop offset="100%" stop-color="#151233"/>
+    </linearGradient>
+    <linearGradient id="lidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1b2540"/>
+      <stop offset="100%" stop-color="#0e1526"/>
+    </linearGradient>
+    <linearGradient id="baseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#232f4d"/>
+      <stop offset="100%" stop-color="#141b30"/>
+    </linearGradient>
+    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <filter id="softGlow"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+
+  <!-- ambient glow -->
+  <ellipse cx="320" cy="260" rx="220" ry="90" fill="#3B82F6" opacity="0.25" filter="url(#softGlow)"/>
+
+  <!-- laptop lid -->
+  <rect x="140" y="40" width="360" height="240" rx="18" fill="url(#lidGrad)" stroke="#2a3557" stroke-width="1.5"/>
+  <rect x="156" y="56" width="328" height="208" rx="6" fill="url(#screenGrad)"/>
+
+  <!-- code editor mock inside screen -->
+  <rect x="168" y="66" width="130" height="188" rx="4" fill="#0f1830" opacity="0.7"/>
+  <g font-family="Menlo, monospace" font-size="8" fill="#5b6b8c">
+    <text x="176" y="80">class</text>
+    <text x="176" y="92">Portfolio</text>
+    <text x="176" y="104">extends</text>
+    <text x="176" y="116">Developer</text>
+  </g>
+  <rect x="305" y="66" width="176" height="188" rx="4" fill="#0f1830" opacity="0.5"/>
+  <g stroke="#3B82F6" stroke-width="1.4" opacity="0.8" fill="none">
+    <path d="M320 200 L340 160 L365 210 L390 130 L415 190 L440 150 L465 195"/>
+  </g>
+  <circle cx="320" cy="200" r="3" fill="#3B82F6"/>
+  <circle cx="390" cy="130" r="3" fill="#8B5CF6"/>
+  <circle cx="465" cy="195" r="3" fill="#22d3ee"/>
+
+  <rect x="168" y="66" width="313" height="16" fill="url(#accentLine)" opacity="0.15"/>
+  <text x="320" y="46" fill="#7c8cb5" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" opacity="0.8">hardik-araw.dev</text>
+
+  <!-- laptop base -->
+  <path d="M100 280 L540 280 L560 320 L80 320 Z" fill="url(#baseGrad)" stroke="#2a3557" stroke-width="1"/>
+  <rect x="290" y="282" width="60" height="6" rx="3" fill="#0b1224"/>
+
+  <!-- floating java cup icon -->
+  <g transform="translate(490,90)">
+    <circle r="30" fill="#3B82F6" opacity="0.15"/>
+    <path d="M-10,-6 h20 v10 a10,10 0 0 1 -20,0 z" fill="#F58219" opacity="0.9"/>
+    <path d="M8,-8 q6,-4 4,-8" stroke="#F58219" stroke-width="2" fill="none" opacity="0.9"/>
+  </g>
+
+  <!-- floating cloud icon -->
+  <g transform="translate(110,110)">
+    <circle r="26" fill="#8B5CF6" opacity="0.15"/>
+    <path d="M-12,4 a8,8 0 0 1 1,-16 a10,10 0 0 1 19,-2 a7,7 0 0 1 -2,18 z" fill="#8B5CF6" opacity="0.85"/>
+  </g>
+</svg>
