@@ -103,14 +103,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const ctx = canvas.getContext('2d');
   let particles = [];
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
   function resizeCanvas() {
+    // The canvas sits inside a position:fixed layer, so it only ever needs to
+    // cover the viewport — NOT the full scrollable page height. Sizing it to
+    // scrollHeight (old bug) forced the browser to render a huge off-screen
+    // buffer every frame, which is why things felt laggy on phones.
     canvas.width = window.innerWidth;
-    canvas.height = document.documentElement.scrollHeight;
+    canvas.height = window.innerHeight;
   }
 
   function createParticles() {
-    const count = Math.min(70, Math.floor((window.innerWidth * window.innerHeight) / 22000));
+    // Fewer particles on touch/low-power devices to keep animation smooth.
+    const divisor = isCoarsePointer ? 34000 : 22000;
+    const cap = isCoarsePointer ? 32 : 70;
+    const count = Math.min(cap, Math.floor((window.innerWidth * window.innerHeight) / divisor));
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
